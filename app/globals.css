@@ -40,6 +40,10 @@ h3 { font-size:1.55rem; }
 
 /* Responsive and touch-first refinements */
 html { -webkit-text-size-adjust:100%; }
+
+@media (min-width: 821px) {
+  .footer-grid { grid-template-columns: 1.3fr .7fr 1.2fr 1fr; gap: 36px; }
+}
 body { overflow-x:hidden; }
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline:3px solid rgb(128 41 49 / .42); outline-offset:3px; }
 .header-inner { gap:18px; }

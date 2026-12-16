@@ -1,5 +1,7 @@
 import { services, site } from "./lib/site-data";
 
+export const dynamic = "force-static";
+
 // This date reflects the site-wide canonical and metadata update. Update it only
 // when this set of public URLs is materially changed again.
 const lastModified = new Date("2026-11-05T00:00:00-05:00");

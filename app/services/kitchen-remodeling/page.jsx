@@ -6,7 +6,7 @@ import { pageUrl } from "../../lib/seo";
 export const metadata = { title: "Kitchen Remodeling in Lake Butler, FL", description: "Practical kitchen remodeling, cabinet installation, trim, and finish carpentry for homeowners in Lake Butler and nearby North Florida communities.", alternates: { canonical: "/services/kitchen-remodeling" }, openGraph: { url: pageUrl("/services/kitchen-remodeling"), title: "Kitchen Remodeling in Lake Butler, FL", description: "Practical kitchen remodeling, cabinet installation, trim, and finish carpentry for North Florida homeowners.", images: [{ url: "/images/kitchen-remodel-before-after.png", alt: "Before and after kitchen remodel" }] }, twitter: { card: "summary_large_image", images: ["/images/kitchen-remodel-before-after.png"] } };
 export default function KitchenRemodelingPage() {
   const service = getService("kitchen-remodeling");
-  const schema = { "@context": "https://schema.org", "@type": "Service", name: service.name, description: service.summary, provider: { "@id": `${site.url}/#business` }, areaServed: site.cities.map((name) => ({ "@type": "City", name })), url: `${site.url}/services/${service.slug}/` };
+  const schema = { "@context": "https://schema.org", "@type": "Service", name: service.name, description: service.summary, provider: { "@id": `${site.url}/#business` }, areaServed: site.cities.map((name) => ({ "@type": "City", name })), url: `${site.url}/services/${service.slug}` };
 
   return (
     <PageFrame>

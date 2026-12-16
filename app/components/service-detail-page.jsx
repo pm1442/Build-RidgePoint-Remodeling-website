@@ -22,7 +22,7 @@ export function ServiceDetailPage({ slug, showcase, heroImage, faqHeading, faqIn
     description: service.summary,
     provider: { "@id": `${site.url}/#business` },
     areaServed: site.cities.map((name) => ({ "@type": "City", name })),
-    url: `${site.url}/services/${service.slug}/`,
+    url: `${site.url}/services/${service.slug}`,
   };
 
   return <>

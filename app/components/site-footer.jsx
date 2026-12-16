@@ -18,6 +18,15 @@ export function SiteFooter() {
           <Link href="/areas-we-serve">Service Area</Link>
         </div>
         <div>
+          <p className="footer-label">Services</p>
+          <Link href="/services/kitchen-remodeling">Kitchen Remodeling</Link>
+          <Link href="/services/bathroom-remodeling">Bathroom Remodeling</Link>
+          <Link href="/services/cabinet-sales-installation">Cabinet Sales &amp; Installation</Link>
+          <Link href="/services/custom-carpentry">Custom Carpentry</Link>
+          <Link href="/services/deck-building">Deck Building</Link>
+          <Link href="/services/flooring-siding-windows">Flooring, Siding &amp; Windows</Link>
+        </div>
+        <div>
           <p className="footer-label">Contact</p>
           <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
           <a href="https://maps.app.goo.gl/WhDza9c2G3ArN4Zs5" target="_blank" rel="noreferrer" aria-label={`Open directions to ${site.address} in Google Maps`}>{site.address}</a>
