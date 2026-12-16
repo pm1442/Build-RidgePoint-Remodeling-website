@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
       <main className="shell legal-page">
         <p className="eyebrow">Ridge Point Remodeling & Carpentry</p>
         <h1>Privacy Policy</h1>
-        <p className="legal-updated">Last updated: September 25, 2026</p>
+        <p className="legal-updated">Last updated: December 16, 2026</p>
         <p>This Privacy Policy explains how {site.legalName}, doing business as {site.name}, collects, uses, and protects information when you use {site.url} or contact us about a project.</p>
 
         <section>
@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2>How we use information</h2>
           <p>We use information to respond to inquiries, discuss potential work, prepare estimates, provide services, communicate about an active or past project, operate and secure the website, and comply with legal obligations.</p>
-          <p>Submitting the quote form opens a message in your email application. The information in that message is sent only if you choose to send it. Please do not send Social Security numbers, payment-card information, medical information, or other sensitive information through the website or email.</p>
+          <p>When you submit a quote request through our website form, your information is transmitted securely to our customer management system, GoHighLevel (LeadConnector), so Ridge Point Remodeling &amp; Carpentry can review your project details and follow up with you. Please do not send Social Security numbers, payment-card information, medical information, or other sensitive information through the website or email.</p>
         </section>
 
         <section>
