@@ -10,6 +10,7 @@ export default function sitemap() {
   const staticPages = ["", "/services", "/projects", "/about", "/areas-we-serve", "/contact", "/privacy-policy", "/terms-and-conditions"];
   return [
     ...staticPages.map((path) => ({ url: `${site.url}${path}`, lastModified })),
+    { url: `${site.url}/areas-we-serve/gainesville`, lastModified: new Date("2026-12-16T00:00:00-05:00"), priority: 0.8 },
     ...services.map((service) => ({ url: `${site.url}/services/${service.slug}`, lastModified })),
   ];
 }
