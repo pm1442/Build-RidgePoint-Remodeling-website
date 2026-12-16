@@ -126,7 +126,7 @@ export default function HomePage() {
       <section className="section shell local-section">
         <div className="local-section-copy">
           <p className="eyebrow">North Central Florida</p>
-          <h2 className="home-section-title">Serving Lake Butler, <Link href="/areas-we-serve/gainesville">Gainesville</Link>, Lake City &amp; Nearby North Florida Homes</h2>
+          <h2 className="home-section-title">Serving Lake Butler, <Link href="/areas-we-serve/gainesville">Gainesville</Link>, <Link href="/areas-we-serve/lake-city">Lake City</Link> &amp; Nearby North Florida Homes</h2>
           <p>{site.serviceAreaSummary}</p>
           <Link className="text-link" href="/areas-we-serve">Explore the service area</Link>
         </div>

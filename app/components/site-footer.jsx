@@ -27,6 +27,13 @@ export function SiteFooter() {
           <Link href="/services/flooring-siding-windows">Flooring, Siding &amp; Windows</Link>
         </div>
         <div>
+          <p className="footer-label">Areas We Serve</p>
+          <Link href="/">Lake Butler, FL</Link>
+          <Link href="/areas-we-serve/gainesville">Gainesville, FL</Link>
+          <Link href="/areas-we-serve/lake-city">Lake City, FL</Link>
+          <Link href="/areas-we-serve">View All Service Areas</Link>
+        </div>
+        <div>
           <p className="footer-label">Contact</p>
           <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
           <a href="https://maps.app.goo.gl/WhDza9c2G3ArN4Zs5" target="_blank" rel="noreferrer" aria-label={`Open directions to ${site.address} in Google Maps`}>{site.address}</a>
