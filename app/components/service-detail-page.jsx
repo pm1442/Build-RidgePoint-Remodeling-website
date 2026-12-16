@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getService, site } from "../lib/site-data";
+import { FaqSchema } from "./faq-schema";
 
 const projectGalleryLinks = {
   "kitchen-remodeling": { href: "/projects#kitchens-and-cabinetry", label: "View kitchen ideas" },
@@ -35,6 +36,7 @@ export function ServiceDetailPage({ slug, showcase, heroImage, faqHeading, faqIn
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <FaqSchema faqs={pageFaqs} />
     <section className={`page-hero shell service-hero${heroImage ? " service-hero-with-image" : ""}`}><div className="service-hero-copy"><p className="eyebrow">Lake Butler and nearby North Florida communities</p><h1>{service.name}</h1><p>{service.summary}</p><div className="service-hero-actions"><Link className="button" href="/contact">Start a Free Estimate</Link><Link className="button button-outline" href={projectGalleryLink.href}>{projectGalleryLink.label}</Link><Link className="text-link" href="/areas-we-serve">Check the service area</Link></div></div>{heroImage && <figure className="service-hero-media"><Image src={heroImage.src} alt={heroImage.alt} width={1024} height={576} sizes="(max-width: 820px) 100vw, 52vw" preload /></figure>}</section>
     {!hideIntro && <section className="section shell intro-grid"><div><p className="eyebrow">Start with what matters</p><h2>Is this the right next step for your home?</h2></div><div className="intro-copy"><p>{service.pageIntro}</p><p>Jason starts by listening to what you want to improve, then helps you talk through a practical path forward. You do not need every answer before reaching out.</p></div></section>}
     {showcase && <section className="section service-showcase"><div className="shell service-showcase-grid"><div><p className="eyebrow">{showcase.eyebrow}</p><h2>{showcase.title}</h2><p>{showcase.description}</p></div><figure><Image src={showcase.image} alt={showcase.alt} width={1024} height={576} sizes="(max-width: 820px) 100vw, 62vw" /><figcaption>{showcase.caption}</figcaption></figure></div></section>}
