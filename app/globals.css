@@ -41,6 +41,22 @@ h3 { font-size:1.55rem; }
 /* Responsive and touch-first refinements */
 html { -webkit-text-size-adjust:100%; }
 
+.contact-page-intro.contact-confirmation-intro h1 { max-width:14ch; font-size:clamp(2.7rem,4.5vw,4.7rem); line-height:1.06; }
+.contact-confirmation-intro h1:focus { outline:none; }
+.contact-confirmation-intro .confirmation-lead { color:var(--ink); font-weight:700; }
+.confirmation-check,.timeline-check { display:inline-grid; place-items:center; border-radius:50%; background:#e2f3e8; color:#237447; font-weight:700; }
+.confirmation-check { width:.8em; height:.8em; vertical-align:middle; font-size:.55em; letter-spacing:0; }
+.timeline-check { width:1.4em; height:1.4em; margin-left:4px; vertical-align:middle; font-size:.7em; }
+.confirmation-callout > p:not(.eyebrow) { margin-top:10px; color:var(--muted); font-size:.92rem; }
+.confirmation-card { padding:clamp(28px,4vw,48px); border:1px solid #e0e0dc; border-radius:var(--radius); background:#fff; color:#222428; box-shadow:0 22px 52px rgb(34 36 40 / .08); }
+.confirmation-timeline { display:grid; gap:30px; margin:28px 0 0; padding:0; list-style:none; counter-reset:confirmation; }
+.confirmation-timeline li { position:relative; padding-left:62px; counter-increment:confirmation; }
+.confirmation-timeline li::before { content:counter(confirmation); position:absolute; top:0; left:0; display:grid; width:42px; height:42px; place-items:center; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; z-index:1; }
+.confirmation-timeline li:not(:last-child)::after { content:""; position:absolute; top:42px; bottom:-30px; left:20px; width:2px; background:#e5d5d7; }
+.confirmation-timeline h2 { max-width:none; font-size:1.2rem; line-height:1.3; letter-spacing:-.02em; }
+.confirmation-timeline p { margin-top:8px; color:#5e6064; }
+.confirmation-closing { margin-top:30px; padding-top:24px; border-top:1px solid #deded9; color:#5e6064; font-weight:700; }
+
 @media (min-width: 541px) {
   .quote-choice-grid > .quote-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }

@@ -40,10 +40,9 @@ const goalChoices = [
   "I would like Jason's advice",
 ];
 
-export function QuoteForm() {
+export function QuoteForm({ onSubmitted }) {
   const [step, setStep] = useState(1);
   const [answers, setAnswers] = useState({ projectType: "", painPoint: "", goal: "" });
-  const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const formRef = useRef(null);
@@ -107,26 +106,12 @@ export function QuoteForm() {
       }
 
       form.reset();
-      setSent(true);
+      onSubmitted();
     } catch {
       setError(`We could not send your request. Please call ${site.phoneDisplay}.`);
     } finally {
       setSubmitting(false);
     }
-  }
-
-  if (sent) {
-    return <section className="quote-success" role="status" aria-live="polite">
-      <p className="eyebrow">You are on your way</p>
-      <h3>That is one thing off your mind.</h3>
-      <p className="quote-success-lead">Your request is with Ridge Point. Jason will look over what you shared and reach out to talk it through.</p>
-      <ol>
-        <li><strong>You set the priorities.</strong> Tell us what matters most, even if you are still sorting it out.</li>
-        <li><strong>We help make a plan.</strong> Jason will talk through what is realistic for your home and your budget.</li>
-        <li><strong>You decide the next step.</strong> There is no pressure to have every answer today.</li>
-      </ol>
-      <p className="quote-success-callout">Want to talk sooner? Call <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p>
-    </section>;
   }
 
   return <form ref={formRef} className="quote-form quote-form-guided" onSubmit={handleSubmit}>
