@@ -51,17 +51,17 @@ export default function HomePage() {
             <Link className="popular-service-card popular-service-card-cabinets" href="/services/cabinet-sales-installation">
               <Image src="/images/rpr-cabinet-sales-installation-clean.png" fill sizes="(max-width: 820px) 100vw, 42vw" alt="Finished white kitchen with black pendant lighting, custom cabinetry, and a central island" />
               <span className="popular-service-scrim" />
-              <span className="popular-service-content"><strong>Cabinet Sales and Installation</strong><span>Choose new cabinets for your space, with professional installation from Ridge Point.</span></span>
+              <span className="popular-service-content"><strong>Cabinet Sales and Installation</strong><span>Explore cabinet styles and storage options, from selection through installation.</span></span>
             </Link>
             <article className="popular-service-card popular-service-card-renovations">
               <Image className="popular-service-image-bathroom" src="/images/rpr-kitchen-bath-popular-service.png" fill sizes="(max-width: 820px) 100vw, 33vw" alt="Finished bathroom remodel with a black vanity, double mirrored cabinets, and black tile flooring" />
               <span className="popular-service-scrim" />
-              <span className="popular-service-content"><strong>Kitchen and Bath Renovations</strong><span>Thoughtful updates for the rooms that carry the most daily use.</span><span className="popular-service-links"><Link href="/services/kitchen-remodeling">Kitchen renovations</Link><Link href="/services/bathroom-remodeling">Bathroom renovations</Link></span></span>
+              <span className="popular-service-content"><strong>Kitchen and Bath Renovations</strong><span>Make daily routines easier with a kitchen or bathroom planned around your household.</span><span className="popular-service-links"><Link href="/services/kitchen-remodeling">Kitchen renovations</Link><Link href="/services/bathroom-remodeling">Bathroom renovations</Link></span></span>
             </article>
             <Link className="popular-service-card popular-service-card-exterior" href="/services/flooring-siding-windows">
               <Image className="popular-service-image-exterior" src="/images/rpr-siding-window-popular-service.png" fill sizes="(max-width: 820px) 100vw, 25vw" alt="Home exterior with board-and-batten siding and white replacement windows surrounded by mature North Florida trees" />
               <span className="popular-service-scrim" />
-              <span className="popular-service-content"><strong>Siding and Window Replacement</strong><span>Practical exterior updates for existing homes.</span></span>
+              <span className="popular-service-content"><strong>Siding and Window Replacement</strong><span>Refresh worn exterior materials and bring windows and siding together.</span></span>
             </Link>
           </div>
           <div className="popular-services-action"><a className="button" href={`tel:${site.phone}`}>Call Now {site.phoneDisplay}</a></div>
@@ -96,7 +96,7 @@ export default function HomePage() {
       <section className="section shell">
         <div className="section-heading">
           <p className="eyebrow">What we build</p>
-          <h2>Explore all services.</h2>
+          <h2 className="home-section-title">Home Remodeling, Cabinetry &amp; Carpentry Services in North Florida</h2>
         </div>
         <div className="service-grid">
           {services.map((service, index) => (
@@ -126,7 +126,7 @@ export default function HomePage() {
       <section className="section shell local-section">
         <div className="local-section-copy">
           <p className="eyebrow">North Central Florida</p>
-          <h2>Local help for the home you already have.</h2>
+          <h2 className="home-section-title">Serving Lake Butler, Gainesville, Lake City &amp; Nearby North Florida Homes</h2>
           <p>{site.serviceAreaSummary}</p>
           <Link className="text-link" href="/areas-we-serve">Explore the service area</Link>
         </div>
