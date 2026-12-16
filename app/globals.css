@@ -41,6 +41,18 @@ h3 { font-size:1.55rem; }
 /* Responsive and touch-first refinements */
 html { -webkit-text-size-adjust:100%; }
 
+.service-breadcrumb { padding-top:38px; }
+.service-breadcrumb .kitchen-breadcrumb { margin-bottom:0; }
+.service-breadcrumb + .service-hero { padding-top:32px; }
+.service-project-spotlight { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,80px); align-items:center; }
+.service-project-spotlight h2 { max-width:20ch; }
+.service-project-spotlight p:not(.eyebrow) { margin-top:18px; color:var(--muted); }
+.service-project-spotlight figure { margin:0; overflow:hidden; border-radius:var(--radius); }
+.service-project-spotlight img { display:block; width:100%; height:auto; }
+.service-trust-note { padding:25px; border-left:4px solid var(--accent); background:var(--surface); }
+.service-closing { padding-bottom:clamp(74px,10vw,130px); }
+@media (max-width: 820px) { .service-project-spotlight { grid-template-columns:1fr; } }
+
 .contact-page-intro.contact-confirmation-intro h1 { max-width:14ch; font-size:clamp(2.7rem,4.5vw,4.7rem); line-height:1.06; }
 .contact-confirmation-intro h1:focus { outline:none; }
 .contact-confirmation-intro .confirmation-lead { color:var(--ink); font-weight:700; }

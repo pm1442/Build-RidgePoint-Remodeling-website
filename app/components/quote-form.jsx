@@ -40,6 +40,15 @@ const goalChoices = [
   "I would like Jason's advice",
 ];
 
+const projectQueryValues = {
+  "kitchen-remodeling": "Kitchen Remodeling",
+  "bathroom-remodeling": "Bathroom Remodeling",
+  "cabinet-sales-installation": "Cabinet Sales and Installation",
+  "custom-carpentry": "Custom Carpentry",
+  "deck-building": "Deck Building",
+  "flooring-siding-windows": "Flooring, Siding, and Windows",
+};
+
 export function QuoteForm({ onSubmitted }) {
   const [step, setStep] = useState(1);
   const [answers, setAnswers] = useState({ projectType: "", painPoint: "", goal: "" });
@@ -48,6 +57,15 @@ export function QuoteForm({ onSubmitted }) {
   const formRef = useRef(null);
   const activeStepRef = useRef(null);
   const shouldPositionNextStep = useRef(false);
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("project");
+    const projectType = Object.hasOwn(projectQueryValues, slug) ? projectQueryValues[slug] : undefined;
+    if (projectType) {
+      setAnswers((current) => ({ ...current, projectType }));
+      setStep(2);
+    }
+  }, []);
 
   useEffect(() => {
     if (!shouldPositionNextStep.current) return;
