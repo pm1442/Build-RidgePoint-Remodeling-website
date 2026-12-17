@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const reviews = [
@@ -19,70 +20,58 @@ const reviews = [
 ];
 
 export function ReviewSection() {
-  const [index, setIndex] = useState(1);
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(1);
-  const [jumping, setJumping] = useState(true);
   const trackRef = useRef(null);
-  const [offset, setOffset] = useState(0);
-  const displayedReviews = [reviews[reviews.length - 1], ...reviews, ...reviews.slice(0, 2)];
+  const positionRef = useRef(0);
+  const displayedReviews = [...reviews, ...reviews];
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const width = window.matchMedia("(min-width: 900px)");
-    const update = () => { setReducedMotion(motion.matches); setVisibleCount(width.matches ? 2 : 1); };
+    const update = () => setReducedMotion(motion.matches);
     update();
     motion.addEventListener("change", update);
-    width.addEventListener("change", update);
-    return () => { motion.removeEventListener("change", update); width.removeEventListener("change", update); };
+    return () => motion.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
-    const update = () => setOffset(trackRef.current?.children[index]?.offsetLeft || 0);
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [index, visibleCount]);
-
-  function finishWrap() {
-    if (index !== 0 && index !== reviews.length + 1) return;
-    setJumping(true);
-    setIndex(index === 0 ? reviews.length : 1);
-  }
-
-  useEffect(() => {
-    if (!jumping) return undefined;
-    const frame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => setJumping(false));
-    });
+    if (paused || interacting || reducedMotion) return undefined;
+    let frame;
+    let previousTime;
+    function animate(time) {
+      const track = trackRef.current;
+      const loopWidth = track?.children[reviews.length]?.offsetLeft;
+      if (track && loopWidth && previousTime !== undefined) {
+        positionRef.current = (positionRef.current + Math.min(time - previousTime, 50) * 0.025) % loopWidth;
+        track.style.transform = `translateX(-${positionRef.current}px)`;
+      }
+      previousTime = time;
+      frame = window.requestAnimationFrame(animate);
+    }
+    frame = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(frame);
-  }, [jumping, index]);
-
-  useEffect(() => {
-    if (reducedMotion && (index === 0 || index === reviews.length + 1)) finishWrap();
-  }, [index, reducedMotion]);
-
-  useEffect(() => {
-    if (paused || interacting || reducedMotion || jumping) return undefined;
-    const timer = window.setTimeout(() => setIndex((current) => current + 1), 5000);
-    return () => window.clearTimeout(timer);
-  }, [index, paused, interacting, reducedMotion, jumping]);
+  }, [paused, interacting, reducedMotion]);
 
   function move(direction) {
     setPaused(true);
-    if (!jumping && index > 0 && index <= reviews.length) setIndex(index + direction);
+    const track = trackRef.current;
+    const step = track?.children[1]?.offsetLeft;
+    const loopWidth = track?.children[reviews.length]?.offsetLeft;
+    if (!track || !step || !loopWidth) return;
+    const currentCard = Math.round(positionRef.current / step);
+    positionRef.current = (((currentCard + direction) * step) % loopWidth + loopWidth) % loopWidth;
+    track.style.transform = `translateX(-${positionRef.current}px)`;
   }
 
   return <section className="section reviews-section" id="reviews" aria-labelledby="reviews-heading">
     <div className="shell reviews-layout">
       <div className="reviews-intro"><p className="eyebrow">From local homeowners</p><h2 id="reviews-heading">What our clients say.</h2><p>Real feedback from homeowners who trusted Ridge Point with their homes.</p><Link className="button" href="/contact">Request a Free Estimate</Link></div>
       <div className="reviews-carousel" role="region" aria-label="Customer reviews" aria-roledescription="carousel" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onTouchStart={() => setPaused(true)} onFocus={() => setInteracting(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
-        <div className="reviews-viewport"><div className="reviews-track" ref={trackRef} onTransitionEnd={(event) => { if (event.target === event.currentTarget && event.propertyName === "transform") finishWrap(); }} style={{ transform: `translateX(-${offset}px)`, transition: jumping ? "none" : undefined }}>
-          {displayedReviews.map((review, position) => <figure className="review-card" key={`${review.name}-${position}`} aria-hidden={position === 0 || position > reviews.length ? "true" : undefined}>
-            <figcaption><span className="review-avatar" aria-hidden="true">{review.name[0]}</span><span className="review-person"><strong>{review.name}</strong><span>Google review</span></span></figcaption>
-            <blockquote tabIndex={position === 0 || position > reviews.length ? -1 : 0} aria-label={`Review by ${review.name}; scroll to read the full review`}>{review.quote}</blockquote>
+        <div className="reviews-viewport"><div className="reviews-track" ref={trackRef}>
+          {displayedReviews.map((review, position) => <figure className="review-card" key={`${review.name}-${position}`} aria-hidden={position >= reviews.length ? "true" : undefined}>
+            <figcaption><span className="review-avatar" aria-hidden="true">{review.name[0]}</span><span className="review-person"><strong>{review.name}</strong></span><Image className="review-google-mark" src="/images/google-g-official.png" alt="Review on Google" width={24} height={24} /></figcaption>
+            <blockquote tabIndex={position >= reviews.length ? -1 : 0} aria-label={`Review by ${review.name}; scroll to read the full review`}>{review.quote}</blockquote>
           </figure>)}
         </div></div>
         <div className="review-controls"><button type="button" onClick={() => move(-1)} aria-label="Previous reviews">←</button><button type="button" onClick={() => move(1)} aria-label="Next reviews">→</button>{!reducedMotion && <button className="review-pause" type="button" onClick={() => setPaused((value) => !value)}>{paused ? "Play" : "Pause"}</button>}</div>
