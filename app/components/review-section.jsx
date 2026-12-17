@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -23,8 +22,9 @@ export function ReviewSection() {
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [moving, setMoving] = useState(false);
   const trackRef = useRef(null);
-  const positionRef = useRef(0);
+  const indexRef = useRef(0);
   const displayedReviews = [...reviews, ...reviews];
 
   useEffect(() => {
@@ -36,41 +36,67 @@ export function ReviewSection() {
   }, []);
 
   useEffect(() => {
-    if (paused || interacting || reducedMotion) return undefined;
-    let frame;
-    let previousTime;
-    function animate(time) {
+    if (paused || interacting || reducedMotion || moving) return undefined;
+    const timer = window.setTimeout(() => moveTo(indexRef.current + 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [paused, interacting, reducedMotion, moving]);
+
+  useEffect(() => {
+    const reposition = () => {
       const track = trackRef.current;
-      const loopWidth = track?.children[reviews.length]?.offsetLeft;
-      if (track && loopWidth && previousTime !== undefined) {
-        positionRef.current = (positionRef.current + Math.min(time - previousTime, 50) * 0.025) % loopWidth;
-        track.style.transform = `translateX(-${positionRef.current}px)`;
-      }
-      previousTime = time;
-      frame = window.requestAnimationFrame(animate);
+      if (!track) return;
+      indexRef.current %= reviews.length;
+      track.style.transition = "none";
+      track.style.transform = `translateX(-${track.children[indexRef.current].offsetLeft}px)`;
+      void track.offsetWidth;
+      track.style.transition = "";
+      setMoving(false);
+    };
+    window.addEventListener("resize", reposition);
+    return () => window.removeEventListener("resize", reposition);
+  }, []);
+
+  function moveTo(nextIndex) {
+    const track = trackRef.current;
+    if (!track) return;
+    if (reducedMotion) nextIndex = (nextIndex + reviews.length) % reviews.length;
+    if (nextIndex < 0) {
+      track.style.transition = "none";
+      track.style.transform = `translateX(-${track.children[reviews.length].offsetLeft}px)`;
+      void track.offsetWidth;
+      track.style.transition = "";
+      nextIndex = reviews.length - 1;
     }
-    frame = window.requestAnimationFrame(animate);
-    return () => window.cancelAnimationFrame(frame);
-  }, [paused, interacting, reducedMotion]);
+    indexRef.current = nextIndex;
+    setMoving(!reducedMotion);
+    track.style.transform = `translateX(-${track.children[nextIndex].offsetLeft}px)`;
+  }
+
+  function finishMove(event) {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+    const track = trackRef.current;
+    if (indexRef.current === reviews.length) {
+      track.style.transition = "none";
+      track.style.transform = "translateX(0px)";
+      void track.offsetWidth;
+      track.style.transition = "";
+      indexRef.current = 0;
+    }
+    setMoving(false);
+  }
 
   function move(direction) {
     setPaused(true);
-    const track = trackRef.current;
-    const step = track?.children[1]?.offsetLeft;
-    const loopWidth = track?.children[reviews.length]?.offsetLeft;
-    if (!track || !step || !loopWidth) return;
-    const currentCard = Math.round(positionRef.current / step);
-    positionRef.current = (((currentCard + direction) * step) % loopWidth + loopWidth) % loopWidth;
-    track.style.transform = `translateX(-${positionRef.current}px)`;
+    if (!moving) moveTo(indexRef.current + direction);
   }
 
   return <section className="section reviews-section" id="reviews" aria-labelledby="reviews-heading">
     <div className="shell reviews-layout">
-      <div className="reviews-intro"><p className="eyebrow">From local homeowners</p><h2 id="reviews-heading">What our clients say.</h2><p>Real feedback from homeowners who trusted Ridge Point with their homes.</p><Link className="button" href="/contact">Request a Free Estimate</Link></div>
+      <div className="reviews-intro"><p className="eyebrow">Our Reviews</p><h2 id="reviews-heading">What our clients say.</h2></div>
       <div className="reviews-carousel" role="region" aria-label="Customer reviews" aria-roledescription="carousel" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onTouchStart={() => setPaused(true)} onFocus={() => setInteracting(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
-        <div className="reviews-viewport"><div className="reviews-track" ref={trackRef}>
+        <div className="reviews-viewport"><div className="reviews-track" ref={trackRef} onTransitionEnd={finishMove}>
           {displayedReviews.map((review, position) => <figure className="review-card" key={`${review.name}-${position}`} aria-hidden={position >= reviews.length ? "true" : undefined}>
-            <figcaption><span className="review-avatar" aria-hidden="true">{review.name[0]}</span><span className="review-person"><strong>{review.name}</strong></span><Image className="review-google-mark" src="/images/google-g-official.png" alt="Review on Google" width={24} height={24} /></figcaption>
+            <figcaption><span className="review-avatar" aria-hidden="true">{review.name[0]}</span><span className="review-person"><strong>{review.name}</strong><span className="review-stars" aria-label="5 out of 5 stars">★★★★★</span></span><Image className="review-google-mark" src="/images/google-g-official.png" alt="Review on Google" width={24} height={24} /></figcaption>
             <blockquote tabIndex={position >= reviews.length ? -1 : 0} aria-label={`Review by ${review.name}; scroll to read the full review`}>{review.quote}</blockquote>
           </figure>)}
         </div></div>
