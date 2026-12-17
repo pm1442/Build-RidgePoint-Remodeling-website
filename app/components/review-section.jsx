@@ -19,13 +19,15 @@ const reviews = [
 ];
 
 export function ReviewSection() {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(1);
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [visibleCount, setVisibleCount] = useState(1);
+  const [jumping, setJumping] = useState(true);
   const trackRef = useRef(null);
   const [offset, setOffset] = useState(0);
+  const displayedReviews = [reviews[reviews.length - 1], ...reviews, ...reviews.slice(0, 2)];
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,35 +39,50 @@ export function ReviewSection() {
     return () => { motion.removeEventListener("change", update); width.removeEventListener("change", update); };
   }, []);
 
-  const lastIndex = reviews.length - visibleCount;
-  const activeIndex = Math.min(index, lastIndex);
-
   useEffect(() => {
-    const update = () => setOffset(trackRef.current?.children[activeIndex]?.offsetLeft || 0);
+    const update = () => setOffset(trackRef.current?.children[index]?.offsetLeft || 0);
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
-  }, [activeIndex, visibleCount]);
+  }, [index, visibleCount]);
+
+  function finishWrap() {
+    if (index !== 0 && index !== reviews.length + 1) return;
+    setJumping(true);
+    setIndex(index === 0 ? reviews.length : 1);
+  }
 
   useEffect(() => {
-    if (paused || interacting || reducedMotion) return undefined;
-    const timer = window.setTimeout(() => setIndex(activeIndex >= lastIndex ? 0 : activeIndex + 1), 5000);
+    if (!jumping) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setJumping(false));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [jumping, index]);
+
+  useEffect(() => {
+    if (reducedMotion && (index === 0 || index === reviews.length + 1)) finishWrap();
+  }, [index, reducedMotion]);
+
+  useEffect(() => {
+    if (paused || interacting || reducedMotion || jumping) return undefined;
+    const timer = window.setTimeout(() => setIndex((current) => current + 1), 5000);
     return () => window.clearTimeout(timer);
-  }, [activeIndex, lastIndex, paused, interacting, reducedMotion]);
+  }, [index, paused, interacting, reducedMotion, jumping]);
 
   function move(direction) {
     setPaused(true);
-    setIndex((activeIndex + direction + lastIndex + 1) % (lastIndex + 1));
+    if (!jumping && index > 0 && index <= reviews.length) setIndex(index + direction);
   }
 
   return <section className="section reviews-section" id="reviews" aria-labelledby="reviews-heading">
     <div className="shell reviews-layout">
       <div className="reviews-intro"><p className="eyebrow">From local homeowners</p><h2 id="reviews-heading">What our clients say.</h2><p>Real feedback from homeowners who trusted Ridge Point with their homes.</p><Link className="button" href="/contact">Request a Free Estimate</Link></div>
-      <div className="reviews-carousel" role="region" aria-label="Customer reviews" aria-roledescription="carousel" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocus={() => setInteracting(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
-        <div className="reviews-viewport"><div className="reviews-track" ref={trackRef} style={{ transform: `translateX(-${offset}px)` }}>
-          {reviews.map((review) => <figure className="review-card" key={review.name}>
+      <div className="reviews-carousel" role="region" aria-label="Customer reviews" aria-roledescription="carousel" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onTouchStart={() => setPaused(true)} onFocus={() => setInteracting(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
+        <div className="reviews-viewport"><div className="reviews-track" ref={trackRef} onTransitionEnd={(event) => { if (event.target === event.currentTarget && event.propertyName === "transform") finishWrap(); }} style={{ transform: `translateX(-${offset}px)`, transition: jumping ? "none" : undefined }}>
+          {displayedReviews.map((review, position) => <figure className="review-card" key={`${review.name}-${position}`} aria-hidden={position === 0 || position > reviews.length ? "true" : undefined}>
             <figcaption><span className="review-avatar" aria-hidden="true">{review.name[0]}</span><span className="review-person"><strong>{review.name}</strong><span>Google review</span></span></figcaption>
-            <blockquote>{review.quote}</blockquote>
+            <blockquote tabIndex={position === 0 || position > reviews.length ? -1 : 0} aria-label={`Review by ${review.name}; scroll to read the full review`}>{review.quote}</blockquote>
           </figure>)}
         </div></div>
         <div className="review-controls"><button type="button" onClick={() => move(-1)} aria-label="Previous reviews">←</button><button type="button" onClick={() => move(1)} aria-label="Next reviews">→</button>{!reducedMotion && <button className="review-pause" type="button" onClick={() => setPaused((value) => !value)}>{paused ? "Play" : "Pause"}</button>}</div>
