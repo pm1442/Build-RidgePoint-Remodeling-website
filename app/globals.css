@@ -41,6 +41,29 @@ h3 { font-size:1.55rem; }
 /* Responsive and touch-first refinements */
 html { -webkit-text-size-adjust:100%; }
 
+/* Customer reviews: two readable cards on wide screens, one on mobile. */
+.reviews-layout { display:grid; grid-template-columns:minmax(200px,.65fr) minmax(0,1.7fr); gap:clamp(32px,5vw,70px); align-items:start; }
+.reviews-intro h2 { max-width:13ch; }
+.reviews-intro > p:not(.eyebrow) { margin-top:22px; color:var(--muted); }
+.reviews-intro .button { margin-top:28px; }
+.reviews-carousel { min-width:0; }
+.reviews-viewport { overflow:hidden; }
+.reviews-track { position:relative; display:flex; gap:16px; align-items:stretch; transition:transform 4s ease-in-out; }
+.reviews-track .review-card { flex:0 0 100%; min-width:0; min-height:0; padding:28px; }
+.reviews-track .review-card figcaption { display:flex; align-items:center; gap:12px; order:-1; margin:0 0 22px; padding:0; color:var(--ink); }
+.review-avatar { display:grid; flex:0 0 38px; width:38px; height:38px; place-items:center; border-radius:50%; background:#f4e7e9; color:var(--accent); font-weight:700; }
+.review-person { display:grid; gap:2px; }
+.reviews-track .review-card figcaption .review-person > span { color:var(--muted); font-size:.8rem; font-weight:400; }
+.reviews-track .review-card blockquote { font-size:1rem; line-height:1.65; letter-spacing:0; font-weight:400; overflow-wrap:anywhere; white-space:pre-line; }
+.review-controls { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+.review-controls button { min-width:44px; min-height:44px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; }
+.review-controls button:hover { border-color:var(--accent); color:var(--accent); }
+.review-controls button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.review-controls .review-pause { padding:0 16px; font-size:.85rem; }
+@media (min-width: 900px) { .reviews-track .review-card { flex-basis:calc((100% - 16px) / 2); } }
+@media (max-width: 899px) { .reviews-layout { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce) { .reviews-track { transition:none; } }
+
 .gainesville-page { padding-top:clamp(36px,5vw,64px); padding-bottom:clamp(74px,10vw,130px); }
 .gainesville-hero { max-width:900px; }
 .gainesville-hero h1 { max-width:18ch; font-size:clamp(2.6rem,5vw,4.6rem); line-height:1.06; }
