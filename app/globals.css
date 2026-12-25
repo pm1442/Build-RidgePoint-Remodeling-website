@@ -116,7 +116,12 @@ html { -webkit-text-size-adjust:100%; }
 
 .hero h1 { font-weight:700; line-height:1.1; letter-spacing:-.02em; }
 .home-section-title { max-width:24ch; }
-@media (min-width: 821px) {
+.homepage h2,.homepage .process-section h2 { font-size:clamp(1.9rem,3.5vw,3.6rem); line-height:1.05; }
+@media (min-width: 821px) and (max-width: 1050px) {
+  .popular-service-grid { grid-template-columns:1.15fr .85fr; }
+  .popular-service-card-exterior { grid-column:span 2; }
+}
+@media (min-width: 1051px) {
   .hero h1 { max-width:640px; font-size:clamp(3rem, 4.5vw, 4.1rem); }
 }
 
@@ -205,6 +210,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 
 /* The portrait exterior image fills the service card while favoring the home over the tree canopy. */
 .popular-service-card > img.popular-service-image-exterior { object-fit:cover; object-position:center 72%; }.popular-service-card-exterior .popular-service-scrim { background:linear-gradient(0deg, rgb(15 20 18 / .96) 0%, rgb(15 20 18 / .76) 36%, rgb(15 20 18 / .16) 60%, transparent 100%); }
+
+/* Give the service headings a common starting line and strengthen contrast. */
+.popular-service-card .popular-service-scrim { background:linear-gradient(0deg, rgb(15 20 18 / .97) 0%, rgb(15 20 18 / .72) 48%, rgb(15 20 18 / .25) 100%); }
+.popular-service-content { width:100%; }
+@media (min-width: 821px) {
+  .popular-service-content { height:300px; }
+  .popular-service-content strong { min-height:3em; }
+}
 
 /* Project gallery grid and expanded project viewer. */
 .project-grid-card { flex-direction:column; }

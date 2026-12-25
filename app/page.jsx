@@ -27,6 +27,7 @@ export default function HomePage() {
   return (
     <PageFrame>
       <SiteSchema />
+      <div className="homepage">
       <section className="hero">
         <Image className="hero-image" src="/images/ridgepoint-home-hero.png" fill priority sizes="100vw" alt="Covered wood porch with steps, railings, and outdoor seating beside a North Florida home and oak trees" />
         <div className="hero-scrim" />
@@ -44,8 +45,7 @@ export default function HomePage() {
       <section className="section popular-services">
         <div className="shell">
           <div className="section-heading">
-            <p className="eyebrow">Popular services</p>
-            <h2>Start with the part of your home that needs attention.</h2>
+            <h2>Popular Services</h2>
           </div>
           <div className="popular-service-grid">
             <Link className="popular-service-card popular-service-card-cabinets" href="/services/cabinet-sales-installation">
@@ -135,6 +135,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      </div>
     </PageFrame>
   );
 }
